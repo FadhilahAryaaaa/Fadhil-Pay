@@ -32,15 +32,15 @@ h2{font-size:19px;margin:6px 0 14px}h3{font-size:15px;margin:0 0 10px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
 .assetgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.asset{background:var(--panel2);border:1px solid #294032;border-radius:15px;padding:13px;text-align:left;color:var(--text)}.asset .symbol{font-size:22px}.asset strong{display:block;margin:5px 0}.asset small{color:var(--muted)}
 .finance-ring{width:220px;height:220px;border-radius:50%;margin:24px auto 18px;display:grid;place-items:center;background:conic-gradient(var(--green) var(--ring),#26372c 0);position:relative}.finance-ring:before{content:"";position:absolute;inset:13px;background:var(--panel);border-radius:50%}.finance-ring .ring-center{position:relative;text-align:center}.finance-ring strong{display:block;font-size:38px;color:var(--green);line-height:1.1}.finance-ring span{font-size:14px;color:var(--muted)}.summary-head{text-align:center;padding:15px 0 10px}.summary-head small{color:var(--muted);font-size:14px}.summary-head strong{display:block;font-size:30px;margin-top:5px}.income-expense-pair{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}.income-expense-pair>div{text-align:center;padding:5px}.income-expense-pair>div+div{border-left:1px solid var(--line)}.income-expense-pair small{display:block;color:var(--muted)}.income-expense-pair strong{display:block;margin-top:6px;font-size:18px}.savingrow{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid #294032;border-radius:14px;padding:12px;margin:9px 0}.ring{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--green) var(--p),#314238 0);position:relative}.ring:before{content:"";position:absolute;inset:6px;background:var(--panel2);border-radius:50%}.ring b{position:relative;font-size:13px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0d150f;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));max-width:720px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0d150f;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));max-width:720px;margin:auto}
 nav button{background:none;color:#91a096;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 1px}nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--green)}
 .modal{position:fixed;inset:0;background:#000b;display:none;align-items:end;justify-content:center;z-index:20;padding:12px}.modal.show{display:flex}.sheet{background:#111a14;border:1px solid var(--line);border-radius:20px 20px 14px 14px;padding:17px;width:100%;max-width:620px;max-height:90vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.close{background:none;color:var(--muted);font-size:23px}
-.empty{text-align:center;color:var(--muted);padding:20px 8px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:17px 0 10px}.linkbtn{background:none;color:var(--green);padding:4px;font-weight:650}.hidden{display:none!important}
+.outline-action{width:100%;background:transparent;border:1px solid currentColor;border-radius:12px;padding:13px 14px;text-align:left;font-weight:750}.outline-action.restore{color:var(--green)}.outline-action.backup{color:var(--red)}.action-help{font-size:12px;color:var(--muted);margin:6px 2px 0;line-height:1.5}.danger-zone{border:1px solid #8b3038;background:#171114}.danger-zone .danger-inner{border:1px solid #713238;border-radius:12px;padding:13px}.danger-zone .danger-title{color:#f87171;font-weight:800;margin-bottom:5px}.danger-outline{width:100%;background:transparent;border:1px solid #c43d48;color:#fca5a5;border-radius:10px;padding:11px 12px;font-weight:750}.profile-name{font-size:20px;font-weight:800}.profile-role{font-size:13px;color:var(--muted);margin-top:4px}.warning-note{border:1px solid #8a672b;background:#211b10;border-radius:12px;padding:12px;color:#f3d38a;font-size:13px;line-height:1.5}.empty{text-align:center;color:var(--muted);padding:20px 8px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:17px 0 10px}.linkbtn{background:none;color:var(--green);padding:4px;font-weight:650}.hidden{display:none!important}
 @media(min-width:600px){main{padding:20px}.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">Fadhil <span>Pay</span></div><div class="sub" id="today"></div></div><div class="sub">Hi, Arya</div></header>
+<header><div><div class="brand">Fadhil <span>Pay</span></div><div class="sub" id="today"></div></div><div class="sub">Hi, Arya Fadhilah</div></header>
 <main>
 <section id="page-expense" class="page active">
  <h2>Pengeluaran</h2>
@@ -101,11 +101,38 @@ nav button{background:none;color:#91a096;font-size:10px;display:flex;flex-direct
 </section>
 <section id="page-settings" class="page">
  <h2>Pengaturan</h2>
- <div class="card"><h3>Penyimpanan</h3><p class="tiny">Data disimpan lokal di browser/perangkat ini. Tidak perlu internet untuk pencatatan.</p><div class="actions"><button class="btn" onclick="backup()">Backup JSON</button><button class="btn secondary" onclick="$('restore-file').click()">Restore JSON</button><input id="restore-file" class="hidden" type="file" accept=".json,application/json" onchange="restoreFile(event)"></div></div>
  <div class="card"><h3>Kelola kategori & sumber</h3><div class="field"><label>Kategori pengeluaran</label><div class="row"><select id="manage-exp-cat"></select><button class="btn secondary" onclick="manageItem('expense')">Kelola</button></div></div><div class="field"><label>Kategori pemasukan</label><div class="row"><select id="manage-inc-cat"></select><button class="btn secondary" onclick="manageItem('income')">Kelola</button></div></div><div class="field"><label>Sumber dana</label><div class="row"><select id="manage-source"></select><button class="btn secondary" onclick="manageItem('source')">Kelola</button></div></div></div>
- <div class="card"><h3>Data</h3><p class="tiny">Reset menghapus transaksi, saldo, aset, tujuan tabungan, dan kategori khusus.</p><button class="btn danger full" onclick="resetAll()">Reset Semua Data</button></div>
  <div class="card"><h3>Pencarian</h3><button class="btn secondary full" onclick="showPage('search')">Buka pencarian transaksi</button></div>
  <p class="tiny">Fadhil Pay • Versi awal lokal</p>
+</section>
+<section id="page-account" class="page">
+ <h2>Akun</h2>
+ <div class="card">
+  <div class="profile-name">Arya Fadhilah</div>
+  <div class="profile-role">Founder of Fadhil Pay</div>
+ </div>
+ <div class="card">
+  <h3>Cadangan Data</h3>
+  <div style="margin-top:12px">
+   <button class="outline-action restore" onclick="$('restore-file').click()">Restore by JSON</button>
+   <p class="action-help">Kembalikan data dari file cadangan seperti semula. File yang dipilih akan menggantikan seluruh data saat ini.</p>
+  </div>
+  <div style="margin-top:18px">
+   <button class="outline-action backup" onclick="backup()">Backup by JSON</button>
+   <p class="action-help">Pencegahan supaya data keuangan Anda tetap aman.</p>
+  </div>
+  <input id="restore-file" class="hidden" type="file" accept=".json,application/json" onchange="restoreFile(event)">
+ </div>
+ <div class="card danger-zone">
+  <div class="danger-title">Danger Zone</div>
+  <p class="tiny">Tindakan di bagian ini bersifat permanen dan tidak dapat dibatalkan.</p>
+  <div class="danger-inner">
+   <h3>Hapus seluruh data</h3>
+   <p class="tiny">Menghapus semua saldo, transaksi, tabungan, investasi, kategori, dan sumber dana yang tersimpan di perangkat ini.</p>
+   <button class="danger-outline" onclick="startResetAll()">Hapus seluruh data</button>
+  </div>
+ </div>
+ <p class="tiny">Fadhil Pay • Data tersimpan lokal di perangkat ini</p>
 </section>
 </main>
 <nav>
@@ -114,6 +141,7 @@ nav button{background:none;color:#91a096;font-size:10px;display:flex;flex-direct
  <button data-page="home" onclick="showPage('home')"><b>⌂</b>Beranda</button>
  <button data-page="savings" onclick="showPage('savings')"><b>◉</b>Tabungan</button>
  <button data-page="invest" onclick="showPage('invest')"><b>▥</b>Investasi</button>
+ <button data-page="account" onclick="showPage('account')"><b>♙</b>Akun</button>
 </nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheethead"><h3 id="modal-title">Detail</h3><button class="close" onclick="closeModal()">×</button></div><div id="modal-body"></div></div></div>
 <script>
@@ -152,7 +180,7 @@ function editSaving(id){openSavingForm(db.savings.find(s=>s.id===id))}
 function savingAction(id,kind){let s=db.savings.find(x=>x.id===id),isAdd=kind==='add';showModal(isAdd?'Tambah Tabungan':'Pencairan Tabungan',`<p class="tiny">${isAdd?'Dana diambil dari Bank Pribadi.':'Dana dikembalikan ke Bank Pribadi.'}</p><div class="field"><label>Nominal (Rp)</label><input id="saving-amount" class="money" type="text" inputmode="numeric"></div><button class="btn full" onclick="commitSaving('${id}','${kind}')">Konfirmasi</button>`)}
 function commitSaving(id,kind){let s=db.savings.find(x=>x.id===id),n=readMoney('saving-amount');if(!(n>0))return alert('Nominal tidak valid.');if(kind==='add'){if((db.balances['Bank Pribadi']||0)<n)return alert('Saldo Bank Pribadi tidak cukup.');db.balances['Bank Pribadi']-=n;s.balance+=n}else{if(s.balance<n)return alert('Saldo tabungan tidak cukup.');s.balance-=n;db.balances['Bank Pribadi']+=n}db.transactions.unshift({id:uid(),type:'saving',amount:n,source:'Bank Pribadi',category:kind==='add'?'Setor Tabungan':'Pencairan Tabungan',note:s.name,date:new Date().toISOString()});closeModal();persist()}
 function deleteSaving(id){let s=db.savings.find(x=>x.id===id);if(!confirm(`Hapus tujuan "${s.name}"? Sisa ${fmt(s.balance)} akan dikembalikan ke Bank Pribadi.`))return;db.balances['Bank Pribadi']=(db.balances['Bank Pribadi']||0)+s.balance;db.savings=db.savings.filter(x=>x.id!==id);persist()}
-function renderInvest(){let totalCap=db.assets.reduce((s,a)=>s+a.capital,0);$('invest-total').textContent=fmt(totalCap);$('asset-grid').innerHTML=db.assets.map((a,i)=>{let pct=a.capital?(a.market-a.capital)/a.capital*100:0;return `<button class="asset" onclick="assetDetail('${a.name}')"><span class="symbol">${a.icon||'◈'}</span><strong>${escapeHtml(a.name)}</strong><small>Modal ${fmt(a.capital)}</small><br><small>Nilai ${fmt(a.market)}</small><br><b class="${pct>=0?'green':'red'}">${pct>=0?'+':''}${pct.toFixed(1)}%</b></button>`}).join('')}
+function renderInvest(){let totalCap=db.assets.reduce((s,a)=>s+a.capital,0);$('invest-total').textContent=fmt(totalCap);$('asset-grid').innerHTML=db.assets.map((a,i)=>{let pct=a.capital?(a.market-a.capital)/a.capital*100:0;return `<button class="asset" onclick="assetDetail('${a.name}')"><span class="symbol">${escapeHtml(a.icon||'◈')}</span><strong>${escapeHtml(a.name)}</strong><small>Modal ${fmt(a.capital)}</small><br><small>Nilai ${fmt(a.market)}</small><br><b class="${pct>=0?'green':'red'}">${pct>=0?'+':''}${pct.toFixed(1)}%</b></button>`}).join('')}
 function assetDetail(name){let a=db.assets.find(x=>x.name===name),p=a.capital?(a.market-a.capital)/a.capital*100:0;showModal(name,`<div class="card"><div class="tiny">Modal tersisa</div><h2>${fmt(a.capital)}</h2><div class="tiny">Nilai pasar saat ini</div><h2>${fmt(a.market)}</h2><div class="${p>=0?'green':'red'}"> ${p>=0?'Untung':'Rugi'} ${fmt(Math.abs(a.market-a.capital))} (${p.toFixed(1)}%)</div></div><div class="field"><label>Perbarui nilai pasar (Rp)</label><input id="market-value" class="money" type="text" inputmode="numeric" value="${a.market.toLocaleString('id-ID')}"></div><button class="btn full" onclick="updateMarket('${name}')">Simpan Nilai Pasar</button><div class="tiny" style="margin-top:10px">Persentase dihitung dari modal tersisa dan nilai pasar yang Lu masukkan.</div>`)}
 function updateMarket(name){let a=db.assets.find(x=>x.name===name),n=readMoney('market-value');if(n<0)return alert('Nilai tidak valid.');a.market=n;closeModal();persist()}
 function balanceDetail(name){let src=name==='Saldo Gaji'?'Bank Pribadi':name==='Saldo Orang Tua'?'Bank Orang Tua':name==='Saldo Dompet'?'Dompet':null;if(!src)return showModal(name,`<p class="tiny">Rincian ${name.toLowerCase()} dapat dilihat di menu ${name.includes('Investasi')?'Investasi':'Tabungan'}.</p>`);let list=db.transactions.filter(t=>t.source===src);showModal(name,`<h2>${fmt(db.balances[src]||0)}</h2><div class="tiny">Riwayat masuk dan keluar</div>${list.slice(0,30).map(txRow).join('')||'<div class="empty">Belum ada riwayat.</div>'}`)}
@@ -173,9 +201,34 @@ function renderSettings(){refreshOptions()}
 function renderAll(){refreshOptions();renderHome();renderHistory();renderSavings();renderInvest();renderSearch();renderSettings()}
 function showModal(title,body){$('modal-title').textContent=title;$('modal-body').innerHTML=body;$('modal').classList.add('show')}
 function closeModal(){$('modal').classList.remove('show')}
-function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fadhil-pay-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
-function restoreFile(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!data||!Array.isArray(data.transactions)||!Array.isArray(data.sources)||!Array.isArray(data.savings)||!Array.isArray(data.assets)||!data.balances)throw Error();if(!confirm('Restore akan MENGGANTI SELURUH data Fadhil Pay saat ini. Lanjutkan?'))return;db=Object.assign(structuredClone(defaults),data);persist();alert('Restore berhasil.')}catch(err){alert('File JSON tidak valid atau bukan backup Fadhil Pay. Data lama tidak diubah.')}finally{e.target.value=''}};r.readAsText(f)}
-function resetAll(){if(!confirm('Yakin ingin menghapus seluruh data Fadhil Pay?'))return;if(!confirm('Konfirmasi terakhir: semua saldo, transaksi, tabungan, investasi, kategori khusus, dan sumber khusus akan dihapus permanen.'))return;db=structuredClone(defaults);persist();alert('Semua data telah direset.')}
+function localDateStamp(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function backup(){try{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fadhil-pay-backup-'+localDateStamp()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}catch(err){alert('Backup gagal dibuat. Data di aplikasi tetap aman.')}}
+function validBackupData(data){
+ const isObj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ const stringArray=a=>Array.isArray(a)&&a.length>0&&a.every(x=>typeof x==='string'&&x.trim().length>0);
+ const finite=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+ const safeId=id=>typeof id==='string'&&/^[a-z0-9]+$/i.test(id);
+ const assetNames=['Emas','Saham','Reksa Dana','Crypto'];
+ if(!isObj(data)||data.version!==1)return false;
+ if(!stringArray(data.sources)||!stringArray(data.expenseCats)||!stringArray(data.incomeCats))return false;
+ if(!isObj(data.balances)||!Array.isArray(data.savings)||!Array.isArray(data.assets)||!Array.isArray(data.transactions))return false;
+ if(!data.sources.every(k=>Object.prototype.hasOwnProperty.call(data.balances,k)&&finite(data.balances[k])))return false;
+ if(!Object.values(data.balances).every(finite))return false;
+ if(!data.savings.every(x=>isObj(x)&&safeId(x.id)&&typeof x.name==='string'&&finite(x.target)&&finite(x.balance)&&(x.date===undefined||x.date===''||(typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)))))return false;
+ if(data.assets.length!==assetNames.length||!data.assets.every(x=>isObj(x)&&assetNames.includes(x.name)&&typeof x.icon==='string'&&x.icon.length<=8&&finite(x.capital)&&finite(x.market)))return false;
+ const allowed=['expense','income','investbuy','investsale','saving'];
+ if(!data.transactions.every(x=>isObj(x)&&safeId(x.id)&&allowed.includes(x.type)&&finite(x.amount)&&x.amount>0&&typeof x.source==='string'&&typeof x.date==='string'&&!Number.isNaN(Date.parse(x.date))))return false;
+ if(new Set(data.transactions.map(x=>x.id)).size!==data.transactions.length||new Set(data.savings.map(x=>x.id)).size!==data.savings.length)return false;
+ if(data.totalHidden!==undefined&&typeof data.totalHidden!=='boolean')return false;
+ return true;
+}
+let pendingRestoreData=null;
+function restoreFile(e){let f=e.target.files&&e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let data=JSON.parse(reader.result);if(!validBackupData(data))throw new Error('invalid');pendingRestoreData=data;showModal('Peringatan Restore Data',`<div class="warning-note">File JSON yang Anda masukkan akan menggantikan seluruh data Fadhil Pay yang saat ini tersimpan. Data lama akan tertimpa. Pastikan Anda sudah memiliki file cadangan.</div><p class="tiny" style="margin:12px 0">File: ${escapeHtml(f.name)}</p><div class="actions"><button class="btn secondary" onclick="cancelRestore()">Batal</button><button class="btn full" onclick="applyRestore()">Lanjutkan Restore</button></div>`)}catch(err){pendingRestoreData=null;alert('File JSON rusak, tidak lengkap, atau bukan backup Fadhil Pay yang valid. Data lama tidak diubah.')}finally{e.target.value=''}};reader.onerror=()=>{pendingRestoreData=null;alert('File tidak dapat dibaca. Data lama tidak diubah.');e.target.value=''};reader.readAsText(f)}
+function cancelRestore(){pendingRestoreData=null;closeModal()}
+function applyRestore(){if(!pendingRestoreData)return;let data=pendingRestoreData;let next={version:1,sources:[...data.sources],expenseCats:[...data.expenseCats],incomeCats:[...data.incomeCats],balances:{...data.balances},savings:data.savings.map(x=>({...x})),assets:data.assets.map(x=>({...x})),transactions:data.transactions.map(x=>({...x})),totalHidden:!!data.totalHidden};try{localStorage.setItem('fadhilpay_v1',JSON.stringify(next));db=next;pendingRestoreData=null;closeModal();renderAll();alert('Restore berhasil. Seluruh data telah dipulihkan dari file JSON.')}catch(err){pendingRestoreData=null;closeModal();alert('Restore gagal disimpan. Data lama tetap dipertahankan.')}}
+function startResetAll(){if(!confirm('Yakin ingin menghapus seluruh data Fadhil Pay?'))return;showModal('Konfirmasi Danger Zone',`<p>Untuk menghapus seluruh data, ketik persis:</p><div class="warning-note" style="font-weight:800;text-align:center;letter-spacing:1px">HAPUS SEMUA DATA</div><div class="field"><label>Ketik frasa konfirmasi</label><input id="danger-confirm-input" autocomplete="off" placeholder="HAPUS SEMUA DATA" oninput="toggleDangerConfirm(this.value)"></div><button class="danger-outline" id="danger-confirm-button" disabled style="opacity:.45" onclick="confirmResetAll()">Hapus permanen</button>`)}
+function toggleDangerConfirm(value){let b=$('danger-confirm-button');if(!b)return;let ok=value==='HAPUS SEMUA DATA';b.disabled=!ok;b.style.opacity=ok?'1':'.45'}
+function confirmResetAll(){if($('danger-confirm-input')?.value!=='HAPUS SEMUA DATA')return;let next=structuredClone(defaults);try{localStorage.setItem('fadhilpay_v1',JSON.stringify(next));db=next;closeModal();showPage('expense');alert('Seluruh data Fadhil Pay telah dihapus. Aplikasi kembali ke kondisi awal.')}catch(err){alert('Data gagal dihapus karena penyimpanan tidak dapat diperbarui. Data sebelumnya tetap dipertahankan.')}}
 function manageItem(type){let sel=$(type==='expense'?'manage-exp-cat':type==='income'?'manage-inc-cat':'manage-source'),arr=type==='expense'?db.expenseCats:type==='income'?db.incomeCats:db.sources,old=sel.value,choice=prompt('Ketik nama baru untuk menambah item, atau kosongkan untuk tindakan lain:');if(choice&&choice.trim()){if(arr.includes(choice.trim()))return alert('Nama sudah ada.');arr.push(choice.trim());persist();return}if(!confirm(`Edit atau hapus "${old}"? OK untuk edit, Cancel untuk hapus.`))return;let idx=arr.indexOf(old);if(idx<0)return;let replacement=prompt('Masukkan nama baru. Kosongkan untuk menghapus:',old);if(replacement===null)return;if(replacement.trim()){arr[idx]=replacement.trim()}else{if(arr.length<=1)return alert('Minimal harus ada satu pilihan.');if(type==='source'&&(db.balances[old]||0)!==0)return alert('Sumber masih memiliki saldo. Pindahkan saldo terlebih dahulu.');arr.splice(idx,1)}persist()}
 function pruneOld(){let cutoff=Date.now()-365*86400000;let kept=db.transactions.filter(t=>!(['income','expense'].includes(t.type)&&new Date(t.date).getTime()<cutoff));if(kept.length===db.transactions.length)return;db.transactions=kept;localStorage.setItem('fadhilpay_v1',JSON.stringify(db))}
 document.addEventListener('input',e=>{if(e.target.matches('.money'))moneyInput(e.target);if(e.target.matches('.autogrow')){e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px'}});
