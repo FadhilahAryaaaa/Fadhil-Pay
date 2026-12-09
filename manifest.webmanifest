@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Fadhil Pay",
+  "short_name": "Fadhil Pay",
+  "description": "Pencatat keuangan pribadi Arya",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d0a",
+  "theme_color": "#080d0a",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
