@@ -1,0 +1,11 @@
+{
+  "name": "Phone Fadhil - Personal Inventory Management",
+  "short_name": "Phone Fadhil",
+  "description": "Aplikasi inventaris HP pribadi yang dapat digunakan secara offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d0a",
+  "theme_color": "#080d0a",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
